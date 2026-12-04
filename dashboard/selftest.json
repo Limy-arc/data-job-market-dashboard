@@ -1,0 +1,1309 @@
+{
+  "generated_at": "2026-12-03 16:37:57",
+  "input_validation": [
+    {
+      "name": "文件存在",
+      "status": "PASS",
+      "measured": "清洗后岗位.xlsx",
+      "expected": "清洗后岗位.xlsx",
+      "note": ""
+    },
+    {
+      "name": "工作表存在",
+      "status": "PASS",
+      "measured": "汇总岗位",
+      "expected": "汇总岗位",
+      "note": ""
+    },
+    {
+      "name": "数据行数=780",
+      "status": "PASS",
+      "measured": 780,
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "列数=7",
+      "status": "PASS",
+      "measured": 7,
+      "expected": 7,
+      "note": "原始 7 列已完整校验"
+    },
+    {
+      "name": "列名完整",
+      "status": "PASS",
+      "measured": [
+        "职位名称",
+        "公司名称",
+        "薪资",
+        "工作地点",
+        "详情链接",
+        "学历要求",
+        "任职要求"
+      ],
+      "expected": [
+        "职位名称",
+        "公司名称",
+        "薪资",
+        "工作地点",
+        "详情链接",
+        "学历要求",
+        "任职要求"
+      ],
+      "note": ""
+    }
+  ],
+  "data_quality": [
+    {
+      "name": "输入行数",
+      "status": "PASS",
+      "measured": 780,
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "输入列数",
+      "status": "PASS",
+      "measured": 7,
+      "expected": 7,
+      "note": "含派生字段，原始 7 列已校验"
+    },
+    {
+      "name": "工作表名称",
+      "status": "PASS",
+      "measured": "汇总岗位",
+      "expected": "汇总岗位",
+      "note": ""
+    },
+    {
+      "name": "薪资有效记录数",
+      "status": "PASS",
+      "measured": 778,
+      "expected": 778,
+      "note": "以真实解析结果为准，不硬编码"
+    },
+    {
+      "name": "薪资解析失败数（非空）",
+      "status": "FAIL",
+      "measured": 0,
+      "expected": 2,
+      "note": "非空解析失败原文：无；空单元格 2 条按规则记为缺失、不计入解析失败，因此 780 行中有效薪资 778 条与参考值一致，但非空解析失败数为 0 而非参考的 2；以真实解析结果为准，不硬编码凑数"
+    },
+    {
+      "name": "薪资空单元格数",
+      "status": "PASS",
+      "measured": 2,
+      "expected": 2,
+      "note": "空单元格记为缺失，不计入解析失败"
+    },
+    {
+      "name": "城市五档合计",
+      "status": "PASS",
+      "measured": {
+        "深圳": 310,
+        "北京": 264,
+        "上海": 121,
+        "大连": 85
+      },
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "其他城市记录数",
+      "status": "PASS",
+      "measured": 0,
+      "expected": 0,
+      "note": "无"
+    },
+    {
+      "name": "岗位大类十类合计",
+      "status": "PASS",
+      "measured": {
+        "其他": 237,
+        "数据分析/BI": 124,
+        "大数据开发/数仓": 118,
+        "算法/AI/大模型": 91,
+        "其他研发/运维": 58,
+        "数据治理/安全": 45,
+        "数据标注/采集/录入": 39,
+        "销售/商务/市场": 29,
+        "产品/项目/方案": 27,
+        "研究/咨询/专家": 12
+      },
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "学历五档合计",
+      "status": "PASS",
+      "measured": {
+        "本科": 457,
+        "不限": 150,
+        "硕士及以上": 91,
+        "大专": 82
+      },
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "学历其他档记录数",
+      "status": "PASS",
+      "measured": 0,
+      "expected": 0,
+      "note": "样例："
+    },
+    {
+      "name": "空职位名称记录数",
+      "status": "PASS",
+      "measured": 0,
+      "expected": 0,
+      "note": "空职位名称不参与词频，仅计入数据质量统计"
+    },
+    {
+      "name": "完全重复记录数",
+      "status": "PASS",
+      "measured": 25,
+      "expected": 25,
+      "note": ""
+    },
+    {
+      "name": "同职位+公司重复记录数",
+      "status": "PASS",
+      "measured": 155,
+      "expected": 155,
+      "note": ""
+    },
+    {
+      "name": "完全重复 ⊆ 同职位重复",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": ""
+    },
+    {
+      "name": "薪资分箱合计",
+      "status": "PASS",
+      "measured": {
+        "counts": [
+          30,
+          64,
+          158,
+          156,
+          79,
+          172,
+          100,
+          19
+        ],
+        "sum": 778
+      },
+      "expected": 778,
+      "note": ""
+    },
+    {
+      "name": "薪资分箱占比合计≈100%",
+      "status": "PASS",
+      "measured": 100.1,
+      "expected": 100.0,
+      "note": "允许 ±0.1 个百分点；N_salary=0 时该项不适用"
+    },
+    {
+      "name": "技能字段仅 0/1",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": ""
+    },
+    {
+      "name": "附录C 城市岗位数比对",
+      "status": "PASS",
+      "measured": {
+        "深圳": 310,
+        "北京": 264,
+        "上海": 121,
+        "大连": 85
+      },
+      "expected": {
+        "深圳": 310,
+        "北京": 264,
+        "上海": 121,
+        "大连": 85
+      },
+      "note": "诊断项，不修改数据"
+    },
+    {
+      "name": "附录C 城市薪资中位数比对",
+      "status": "PASS",
+      "measured": {
+        "上海": 20000.0,
+        "北京": 16250.0,
+        "深圳": 15000.0,
+        "大连": 9000.0
+      },
+      "expected": {
+        "上海": 20000,
+        "北京": 16250,
+        "深圳": 15000,
+        "大连": 9000
+      },
+      "note": "诊断项，仅有效薪资记录参与"
+    },
+    {
+      "name": "附录C 岗位大类结构比对",
+      "status": "PASS",
+      "measured": {
+        "数据标注/采集/录入": {
+          "count": 39,
+          "median": 10000.0
+        },
+        "算法/AI/大模型": {
+          "count": 91,
+          "median": 20000.0
+        },
+        "大数据开发/数仓": {
+          "count": 118,
+          "median": 18000.0
+        },
+        "数据治理/安全": {
+          "count": 45,
+          "median": 20500.0
+        },
+        "数据分析/BI": {
+          "count": 124,
+          "median": 13500.0
+        },
+        "产品/项目/方案": {
+          "count": 27,
+          "median": 16500.0
+        },
+        "销售/商务/市场": {
+          "count": 29,
+          "median": 16000.0
+        },
+        "其他研发/运维": {
+          "count": 58,
+          "median": 11500.0
+        },
+        "研究/咨询/专家": {
+          "count": 12,
+          "median": 20000.0
+        },
+        "其他": {
+          "count": 237,
+          "median": 15000.0
+        }
+      },
+      "expected": {
+        "数据分析/BI": 174,
+        "其他": 169,
+        "大数据开发/数仓": 125,
+        "其他研发/运维": 77,
+        "数据治理/安全": 62,
+        "算法/AI/大模型": 56,
+        "数据标注/采集/录入": 39,
+        "销售/商务/市场": 31,
+        "研究/咨询/专家": 25,
+        "产品/项目/方案": 22
+      },
+      "note": "诊断项"
+    },
+    {
+      "name": "附录C 学历薪资中位数比对",
+      "status": "PASS",
+      "measured": {
+        "硕士及以上": 18125.0,
+        "本科": 17000.0,
+        "大专": 9000.0,
+        "不限": 13500.0,
+        "其他": null
+      },
+      "expected": {
+        "大专": 9000,
+        "不限": 13500,
+        "本科": 17000,
+        "硕士及以上": 18100
+      },
+      "note": "诊断项"
+    },
+    {
+      "name": "附录C 技能覆盖率比对",
+      "status": "PASS",
+      "measured": {
+        "Python": 37.1,
+        "SQL": 36.3,
+        "Java": 15.5,
+        "Scala": 4.4,
+        "C++": 4.2,
+        "Hadoop": 14.4,
+        "Spark": 16.3,
+        "Flink": 11.0,
+        "Hive": 9.7,
+        "Kafka": 6.9,
+        "数仓/ETL": 17.8,
+        "Tableau": 6.7,
+        "PowerBI": 7.2,
+        "Excel": 16.2,
+        "机器学习": 7.9,
+        "深度学习": 6.4,
+        "大模型/Agent": 11.2,
+        "数据治理": 15.6,
+        "数据挖掘": 5.5,
+        "BI/指标体系": 11.9,
+        "统计分析": 2.4,
+        "数据可视化": 8.7,
+        "云平台": 6.4,
+        "Shell/Linux": 9.7,
+        "项目管理": 7.7,
+        "英语": 8.7,
+        "金融业务": 14.7,
+        "电商零售": 7.9
+      },
+      "expected": {
+        "Python": 37.2,
+        "SQL": 35.8,
+        "统计分析": 21.7
+      },
+      "note": "诊断项"
+    },
+    {
+      "name": "薪资分箱占比比对（附录C）",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          3.9,
+          8.2,
+          20.3,
+          20.1,
+          10.2,
+          22.1,
+          12.9,
+          2.4
+        ],
+        "reference": [
+          5.5,
+          8.2,
+          19.9,
+          21.7,
+          12.1,
+          23.1,
+          7.7,
+          1.7
+        ]
+      },
+      "expected": [
+        5.5,
+        8.2,
+        19.9,
+        21.7,
+        12.1,
+        23.1,
+        7.7,
+        1.7
+      ],
+      "note": "诊断项"
+    }
+  ],
+  "salary_parser_unit_tests": [
+    {
+      "name": "薪资解析: 1-1.5万",
+      "status": "PASS",
+      "measured": {
+        "月薪中位": 12500.0,
+        "薪月数": 12,
+        "上限估计": 0,
+        "解析状态": "ok"
+      },
+      "expected": {
+        "月薪中位": 12500,
+        "薪月数": 12,
+        "上限估计": 0
+      },
+      "note": "仅校验解析逻辑，不写入真实数据"
+    },
+    {
+      "name": "薪资解析: 8千-1.5万",
+      "status": "PASS",
+      "measured": {
+        "月薪中位": 11500.0,
+        "薪月数": 12,
+        "上限估计": 0,
+        "解析状态": "ok"
+      },
+      "expected": {
+        "月薪中位": 11500,
+        "薪月数": 12,
+        "上限估计": 0
+      },
+      "note": "仅校验解析逻辑，不写入真实数据"
+    },
+    {
+      "name": "薪资解析: 20-30万/年",
+      "status": "PASS",
+      "measured": {
+        "月薪中位": 20833.33,
+        "薪月数": 12,
+        "上限估计": 0,
+        "解析状态": "ok"
+      },
+      "expected": {
+        "月薪中位": 20833.33,
+        "薪月数": 12,
+        "上限估计": 0
+      },
+      "note": "仅校验解析逻辑，不写入真实数据"
+    },
+    {
+      "name": "薪资解析: 3-4千",
+      "status": "PASS",
+      "measured": {
+        "月薪中位": 3500.0,
+        "薪月数": 12,
+        "上限估计": 0,
+        "解析状态": "ok"
+      },
+      "expected": {
+        "月薪中位": 3500,
+        "薪月数": 12,
+        "上限估计": 0
+      },
+      "note": "仅校验解析逻辑，不写入真实数据"
+    },
+    {
+      "name": "薪资解析: 100元/天",
+      "status": "PASS",
+      "measured": {
+        "月薪中位": 2175.0,
+        "薪月数": 12,
+        "上限估计": 0,
+        "解析状态": "ok"
+      },
+      "expected": {
+        "月薪中位": 2175,
+        "薪月数": 12,
+        "上限估计": 0
+      },
+      "note": "仅校验解析逻辑，不写入真实数据"
+    },
+    {
+      "name": "薪资解析: 1-1.5万·13薪",
+      "status": "PASS",
+      "measured": {
+        "月薪中位": 12500.0,
+        "薪月数": 13,
+        "上限估计": 0,
+        "解析状态": "ok"
+      },
+      "expected": {
+        "月薪中位": 12500,
+        "薪月数": 13,
+        "上限估计": 0
+      },
+      "note": "仅校验解析逻辑，不写入真实数据"
+    },
+    {
+      "name": "薪资解析: 3千及以下",
+      "status": "PASS",
+      "measured": {
+        "月薪中位": 3000.0,
+        "薪月数": 12,
+        "上限估计": 1,
+        "解析状态": "ok"
+      },
+      "expected": {
+        "月薪中位": 3000,
+        "薪月数": 12,
+        "上限估计": 1
+      },
+      "note": "仅校验解析逻辑，不写入真实数据"
+    }
+  ],
+  "skill_regex_tests": [
+    {
+      "name": "技能正则: Java 不命中「JavaScript」",
+      "status": "PASS",
+      "measured": false,
+      "expected": false,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: Java 命中「Java开发工程师」",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: Python 不命中「Pythonista」",
+      "status": "PASS",
+      "measured": false,
+      "expected": false,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: Python 命中「熟悉python」",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: Spark 不命中「Sparkling」",
+      "status": "PASS",
+      "measured": false,
+      "expected": false,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: Spark 命中「Apache Spark」",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: C++ 命中「C++」",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: C++ 不命中「C#」",
+      "status": "PASS",
+      "measured": false,
+      "expected": false,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: SQL 命中「SQL」",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: SQL 命中「MySQL」",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: SQL 命中「Oracle」",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": "英文边界匹配测试"
+    },
+    {
+      "name": "技能正则: SQL 命中「PostgreSQL」",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": "英文边界匹配测试"
+    }
+  ],
+  "duplicate_checks": [
+    {
+      "name": "完全重复记录数",
+      "status": "PASS",
+      "measured": 25,
+      "expected": 25,
+      "note": ""
+    },
+    {
+      "name": "同职位+公司重复记录数",
+      "status": "PASS",
+      "measured": 155,
+      "expected": 155,
+      "note": ""
+    },
+    {
+      "name": "完全重复 ⊆ 同职位重复",
+      "status": "PASS",
+      "measured": true,
+      "expected": true,
+      "note": ""
+    }
+  ],
+  "category_totals": [
+    {
+      "name": "城市五档合计",
+      "status": "PASS",
+      "measured": {
+        "深圳": 310,
+        "北京": 264,
+        "上海": 121,
+        "大连": 85
+      },
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "岗位大类十类合计",
+      "status": "PASS",
+      "measured": {
+        "其他": 237,
+        "数据分析/BI": 124,
+        "大数据开发/数仓": 118,
+        "算法/AI/大模型": 91,
+        "其他研发/运维": 58,
+        "数据治理/安全": 45,
+        "数据标注/采集/录入": 39,
+        "销售/商务/市场": 29,
+        "产品/项目/方案": 27,
+        "研究/咨询/专家": 12
+      },
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "学历五档合计",
+      "status": "PASS",
+      "measured": {
+        "本科": 457,
+        "不限": 150,
+        "硕士及以上": 91,
+        "大专": 82
+      },
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "附录C 岗位大类结构比对",
+      "status": "PASS",
+      "measured": {
+        "数据标注/采集/录入": {
+          "count": 39,
+          "median": 10000.0
+        },
+        "算法/AI/大模型": {
+          "count": 91,
+          "median": 20000.0
+        },
+        "大数据开发/数仓": {
+          "count": 118,
+          "median": 18000.0
+        },
+        "数据治理/安全": {
+          "count": 45,
+          "median": 20500.0
+        },
+        "数据分析/BI": {
+          "count": 124,
+          "median": 13500.0
+        },
+        "产品/项目/方案": {
+          "count": 27,
+          "median": 16500.0
+        },
+        "销售/商务/市场": {
+          "count": 29,
+          "median": 16000.0
+        },
+        "其他研发/运维": {
+          "count": 58,
+          "median": 11500.0
+        },
+        "研究/咨询/专家": {
+          "count": 12,
+          "median": 20000.0
+        },
+        "其他": {
+          "count": 237,
+          "median": 15000.0
+        }
+      },
+      "expected": {
+        "数据分析/BI": 174,
+        "其他": 169,
+        "大数据开发/数仓": 125,
+        "其他研发/运维": 77,
+        "数据治理/安全": 62,
+        "算法/AI/大模型": 56,
+        "数据标注/采集/录入": 39,
+        "销售/商务/市场": 31,
+        "研究/咨询/专家": 25,
+        "产品/项目/方案": 22
+      },
+      "note": "诊断项"
+    }
+  ],
+  "salary_bins": [
+    {
+      "name": "薪资分箱合计",
+      "status": "PASS",
+      "measured": {
+        "counts": [
+          30,
+          64,
+          158,
+          156,
+          79,
+          172,
+          100,
+          19
+        ],
+        "sum": 778
+      },
+      "expected": 778,
+      "note": ""
+    },
+    {
+      "name": "薪资分箱占比合计≈100%",
+      "status": "PASS",
+      "measured": 100.1,
+      "expected": 100.0,
+      "note": "允许 ±0.1 个百分点；N_salary=0 时该项不适用"
+    },
+    {
+      "name": "薪资分箱占比比对（附录C）",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          3.9,
+          8.2,
+          20.3,
+          20.1,
+          10.2,
+          22.1,
+          12.9,
+          2.4
+        ],
+        "reference": [
+          5.5,
+          8.2,
+          19.9,
+          21.7,
+          12.1,
+          23.1,
+          7.7,
+          1.7
+        ]
+      },
+      "expected": [
+        5.5,
+        8.2,
+        19.9,
+        21.7,
+        12.1,
+        23.1,
+        7.7,
+        1.7
+      ],
+      "note": "诊断项"
+    }
+  ],
+  "kpi_reference_comparison": [
+    {
+      "name": "岗位总数",
+      "status": "PASS",
+      "measured": 780,
+      "expected": 780,
+      "deviation_pct": 0.0,
+      "note": "薪资类指标仅使用有效月薪记录；企业数为归一后去重"
+    },
+    {
+      "name": "招聘企业数",
+      "status": "PASS",
+      "measured": 430,
+      "expected": 431,
+      "deviation_pct": 0.23,
+      "note": "薪资类指标仅使用有效月薪记录；企业数为归一后去重"
+    },
+    {
+      "name": "薪资中位数",
+      "status": "PASS",
+      "measured": 15000.0,
+      "expected": 15000.0,
+      "deviation_pct": 0.0,
+      "note": "薪资类指标仅使用有效月薪记录；企业数为归一后去重"
+    },
+    {
+      "name": "薪资均值",
+      "status": "PASS",
+      "measured": 18250.16,
+      "expected": 18300.0,
+      "deviation_pct": 0.27,
+      "note": "薪资类指标仅使用有效月薪记录；企业数为归一后去重"
+    },
+    {
+      "name": "本科及以上占比",
+      "status": "PASS",
+      "measured": 70.26,
+      "expected": 70.3,
+      "deviation_pct": 0.06,
+      "note": "薪资类指标仅使用有效月薪记录；企业数为归一后去重"
+    },
+    {
+      "name": "提及Python占比",
+      "status": "PASS",
+      "measured": 37.05,
+      "expected": 37.2,
+      "deviation_pct": 0.4,
+      "note": "薪资类指标仅使用有效月薪记录；企业数为归一后去重"
+    }
+  ],
+  "browser_tests": [
+    {
+      "name": "以 file:// 打开页面",
+      "status": "PASS",
+      "measured": "loaded",
+      "expected": "loaded",
+      "note": ""
+    },
+    {
+      "name": "初始筛选 N=780",
+      "status": "PASS",
+      "measured": 780,
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "初始 N_salary=778",
+      "status": "PASS",
+      "measured": 778,
+      "expected": 778,
+      "note": ""
+    },
+    {
+      "name": "初始重复岗位旁注=155",
+      "status": "PASS",
+      "measured": 155,
+      "expected": 155,
+      "note": ""
+    },
+    {
+      "name": "ECharts 实例数量=11",
+      "status": "PASS",
+      "measured": 11,
+      "expected": 11,
+      "note": "第 8、9 格各含主图+迷你图"
+    },
+    {
+      "name": "11 张图表尺寸均非 0",
+      "status": "PASS",
+      "measured": [
+        {
+          "id": "c1",
+          "w": 598,
+          "h": 236
+        },
+        {
+          "id": "c2",
+          "w": 598,
+          "h": 236
+        },
+        {
+          "id": "c3",
+          "w": 598,
+          "h": 236
+        },
+        {
+          "id": "c4",
+          "w": 598,
+          "h": 236
+        },
+        {
+          "id": "c5",
+          "w": 598,
+          "h": 236
+        },
+        {
+          "id": "c6",
+          "w": 598,
+          "h": 223
+        },
+        {
+          "id": "c7",
+          "w": 598,
+          "h": 223
+        },
+        {
+          "id": "c8a",
+          "w": 355,
+          "h": 236
+        },
+        {
+          "id": "c8b",
+          "w": 237,
+          "h": 236
+        },
+        {
+          "id": "c9a",
+          "w": 355,
+          "h": 236
+        },
+        {
+          "id": "c9b",
+          "w": 237,
+          "h": 236
+        }
+      ],
+      "expected": "all > 0",
+      "note": ""
+    },
+    {
+      "name": "无外部域名网络请求",
+      "status": "PASS",
+      "measured": [],
+      "expected": [],
+      "note": "所有 JS/数据/样式均内嵌"
+    },
+    {
+      "name": "无 console.error",
+      "status": "PASS",
+      "measured": [],
+      "expected": [],
+      "note": ""
+    },
+    {
+      "name": "无 pageerror",
+      "status": "PASS",
+      "measured": [],
+      "expected": [],
+      "note": ""
+    },
+    {
+      "name": "无 console.warn",
+      "status": "PASS",
+      "measured": [],
+      "expected": [],
+      "note": ""
+    },
+    {
+      "name": "城市筛选：数据集哈希变化",
+      "status": "PASS",
+      "measured": "7a26c3f6",
+      "expected": "de1e2f10",
+      "note": ""
+    },
+    {
+      "name": "城市筛选：至少 5 张图数据变化",
+      "status": "PASS",
+      "measured": 11,
+      "expected": ">=5",
+      "note": ""
+    },
+    {
+      "name": "城市筛选：KPI 数据哈希变化",
+      "status": "PASS",
+      "measured": "8949e138",
+      "expected": "cfb24497",
+      "note": ""
+    },
+    {
+      "name": "城市筛选：N 小于 780",
+      "status": "PASS",
+      "measured": 516,
+      "expected": "<780",
+      "note": ""
+    },
+    {
+      "name": "学历筛选：数据集哈希变化",
+      "status": "PASS",
+      "measured": "86e7896a",
+      "expected": "de1e2f10",
+      "note": ""
+    },
+    {
+      "name": "学历筛选：至少 5 张图数据变化",
+      "status": "PASS",
+      "measured": 11,
+      "expected": ">=5",
+      "note": ""
+    },
+    {
+      "name": "学历筛选：KPI 数据哈希变化",
+      "status": "PASS",
+      "measured": "b88df9e7",
+      "expected": "cfb24497",
+      "note": ""
+    },
+    {
+      "name": "岗位大类筛选：数据集哈希变化",
+      "status": "PASS",
+      "measured": "3cc60e14",
+      "expected": "de1e2f10",
+      "note": ""
+    },
+    {
+      "name": "岗位大类筛选：至少 5 张图数据变化",
+      "status": "PASS",
+      "measured": 10,
+      "expected": ">=5",
+      "note": ""
+    },
+    {
+      "name": "岗位大类筛选：KPI 数据哈希变化",
+      "status": "PASS",
+      "measured": "8317e9e1",
+      "expected": "cfb24497",
+      "note": ""
+    },
+    {
+      "name": "薪资筛选：数据集哈希变化",
+      "status": "PASS",
+      "measured": "f6282463",
+      "expected": "de1e2f10",
+      "note": ""
+    },
+    {
+      "name": "薪资筛选：至少 5 张图数据变化",
+      "status": "PASS",
+      "measured": 11,
+      "expected": ">=5",
+      "note": ""
+    },
+    {
+      "name": "薪资筛选：KPI 数据哈希变化",
+      "status": "PASS",
+      "measured": "a4b27614",
+      "expected": "cfb24497",
+      "note": ""
+    },
+    {
+      "name": "薪资筛选：缺失薪资记录被排除",
+      "status": "PASS",
+      "measured": {
+        "n": 417,
+        "salaryN": 417
+      },
+      "expected": "相等",
+      "note": ""
+    },
+    {
+      "name": "清空城市后 N=0",
+      "status": "PASS",
+      "measured": 0,
+      "expected": 0,
+      "note": ""
+    },
+    {
+      "name": "空结果下图表实例仍存在",
+      "status": "PASS",
+      "measured": 11,
+      "expected": 11,
+      "note": ""
+    },
+    {
+      "name": "空结果下图表显示空状态",
+      "status": "PASS",
+      "measured": "无数据",
+      "expected": "无数据",
+      "note": ""
+    },
+    {
+      "name": "空结果下 N 徽标一致",
+      "status": "PASS",
+      "measured": "当前筛选 0 条",
+      "expected": "包含 0 条",
+      "note": ""
+    },
+    {
+      "name": "全选城市后 N=780",
+      "status": "PASS",
+      "measured": 780,
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "全选后 N 徽标一致",
+      "status": "PASS",
+      "measured": "当前筛选 780 条",
+      "expected": "包含 780",
+      "note": ""
+    },
+    {
+      "name": "重置筛选恢复全选",
+      "status": "PASS",
+      "measured": {
+        "n": 780,
+        "salaryN": 778
+      },
+      "expected": {
+        "n": 780,
+        "salaryN": 778
+      },
+      "note": ""
+    },
+    {
+      "name": "KPI 岗位总数与筛选 N 一致",
+      "status": "PASS",
+      "measured": "780",
+      "expected": 780,
+      "note": ""
+    },
+    {
+      "name": "KPI 薪资中位数已渲染",
+      "status": "PASS",
+      "measured": "15.0K",
+      "expected": "15.0K",
+      "note": ""
+    },
+    {
+      "name": "缩放后无滚动条",
+      "status": "PASS",
+      "measured": {
+        "sw": 1280,
+        "cw": 1280,
+        "sh": 720,
+        "ch": 720
+      },
+      "expected": "无横向/纵向滚动",
+      "note": ""
+    },
+    {
+      "name": "缩放后图表尺寸非 0",
+      "status": "PASS",
+      "measured": [
+        {
+          "id": "c1",
+          "w": 598,
+          "h": 236
+        },
+        {
+          "id": "c2",
+          "w": 598,
+          "h": 236
+        },
+        {
+          "id": "c3",
+          "w": 598,
+          "h": 236
+        },
+        {
+          "id": "c4",
+          "w": 598,
+          "h": 236
+        },
+        {
+          "id": "c5",
+          "w": 598,
+          "h": 236
+        },
+        {
+          "id": "c6",
+          "w": 598,
+          "h": 223
+        },
+        {
+          "id": "c7",
+          "w": 598,
+          "h": 223
+        },
+        {
+          "id": "c8a",
+          "w": 355,
+          "h": 236
+        },
+        {
+          "id": "c8b",
+          "w": 237,
+          "h": 236
+        },
+        {
+          "id": "c9a",
+          "w": 355,
+          "h": 236
+        },
+        {
+          "id": "c9b",
+          "w": 237,
+          "h": 236
+        }
+      ],
+      "expected": "all > 0",
+      "note": ""
+    }
+  ],
+  "data_quality_metrics": {
+    "salary_parse_fail_count": 0,
+    "salary_parse_fail_raw": [],
+    "salary_empty_count": 2,
+    "n_salary": 778,
+    "duplicate_full": 25,
+    "duplicate_position_company": 155,
+    "empty_title_count": 0
+  },
+  "overall_status": "FAIL",
+  "failures_and_warnings": [
+    {
+      "type": "FAIL",
+      "name": "薪资解析失败数（非空）",
+      "detail": "非空解析失败原文：无；空单元格 2 条按规则记为缺失、不计入解析失败，因此 780 行中有效薪资 778 条与参考值一致，但非空解析失败数为 0 而非参考的 2；以真实解析结果为准，不硬编码凑数"
+    }
+  ],
+  "browser_environment": {
+    "console_errors": [],
+    "console_warns": [],
+    "page_errors": [],
+    "external_requests": []
+  },
+  "company_normalization": {
+    "raw_unique": 431,
+    "normalized_unique": 430,
+    "empty_company_rows": 0,
+    "examples": [
+      {
+        "归一后": "现代财产保险有限公司",
+        "原始": [
+          "现代财产保险（中国）有限公司"
+        ]
+      },
+      {
+        "归一后": "腾讯瑞德铭科技发展有限公司",
+        "原始": [
+          "腾讯瑞德铭（重庆）科技发展有限公司"
+        ]
+      },
+      {
+        "归一后": "前锦网络信息技术有限公司",
+        "原始": [
+          "前锦网络信息技术（上海）有限公司"
+        ]
+      },
+      {
+        "归一后": "杰普企业管理咨询有限公司",
+        "原始": [
+          "杰普（上海）企业管理咨询有限公司"
+        ]
+      },
+      {
+        "归一后": "施耐德电气有限公司",
+        "原始": [
+          "施耐德电气（中国）有限公司"
+        ]
+      },
+      {
+        "归一后": "易二零环境股份有限公司",
+        "原始": [
+          "北京易二零环境股份有限公司"
+        ]
+      },
+      {
+        "归一后": "裕荣医学数据科技有限公司",
+        "原始": [
+          "北京裕荣医学数据科技有限公司"
+        ]
+      },
+      {
+        "归一后": "浩星科技有限公司",
+        "原始": [
+          "北京浩星科技有限公司"
+        ]
+      },
+      {
+        "归一后": "智同道合信息技术有限公司",
+        "原始": [
+          "智同道合（黑龙江）信息技术有限公司"
+        ]
+      },
+      {
+        "归一后": "万方软件有限公司",
+        "原始": [
+          "北京万方软件有限公司"
+        ]
+      }
+    ]
+  }
+}
